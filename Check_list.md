@@ -71,6 +71,9 @@ ssh -T git@github.com
     - `GOPATH` 配下もgitignoreすべし
 
 ```
+tmp/
+/dotfiles/
+
 nodejs/
 python/
 perl/
