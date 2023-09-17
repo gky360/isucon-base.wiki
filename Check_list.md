@@ -23,7 +23,7 @@ Host isucon3
 
 - [ ] 必要なツールと設定をインストール 
 ```
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/yyamada12/isucon-settings/master/install_essentials.sh)"
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/gky360/isucon-base/master/install_essentials.sh)"
 ```
 
 - [ ] ここでtmuxを起動しておく (計測ツールインストールに時間がかかるので)
@@ -31,7 +31,7 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/yyamada12/isucon-setting
 - [ ] 計測ツールインストール
 
 ```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/yyamada12/isucon-settings/master/install_tools.sh)"
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/gky360/isucon-base/master/install_tools.sh)"
 ```
 
 - [ ] webサーバが何か確認する
@@ -268,12 +268,12 @@ unzip alp_linux_amd64.zip
 sudo install ./alp /usr/local/bin
 rm alp_linux_amd64.zip alp
 
-curl -L https://raw.githubusercontent.com/yyamada12/isucon-settings/master/alp.yml -o ~/alp.yml
+curl -L https://raw.githubusercontent.com/gky360/isucon-base/master/alp.yml -o ~/alp.yml
 ```
 
 - [ ] そもそもnginxをbenchが通っているかどうか確認する
 通っていなければ、nginx をリバプロとして設定する
-https://github.com/yyamada12/isucon10/commit/76ce0248358e683dc261a694e51472583984e395
+https://github.com/gky360/isucon10/commit/76ce0248358e683dc261a694e51472583984e395
 - [ ] nginxのログフォーマットを変更する
 
 * /etc/nginx/nginx.conf
