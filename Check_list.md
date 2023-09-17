@@ -55,7 +55,7 @@ chmod 600 ~/.ssh/id_rsa
 
 - 鍵を1から作る場合
 ```
-ssh-keygen -t rsa -b 4096 -C "12yacropolisy@gmail.com"
+ssh-keygen -t ed25519 -C "gky360@gmail.com"
 ```
 で生成し、[https://github.com/settings/keys](https://github.com/settings/keys) から登録
 
