@@ -93,25 +93,7 @@ rust/
   - /etcからファイルを移動し、シンボリックリンクをはる
   -  mysqlはシンボリックリンクだと設定が反映されないため、デプロイスクリプトで ~/etc から /etc にコピーする運用とする
 
-```bash
-mkdir ~/etc
-# nginx
-sudo cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf.org
-sudo mv /etc/nginx/nginx.conf ~/etc/
-sudo chmod 666 ~/etc/nginx.conf
-sudo ln -s ~/etc/nginx.conf /etc/nginx/nginx.conf
-
-# mysql
-sudo cp /etc/mysql/mysql.conf.d/mysqld.cnf /etc/mysql/mysql.conf.d/mysqld.cnf.org
-sudo cp /etc/mysql/mysql.conf.d/mysqld.cnf ~/etc/
-sudo chmod 666 ~/etc/mysqld.cnf
-
-# sysctl.conf
-sudo cp /etc/sysctl.conf /etc/sysctl.conf.org
-sudo mv /etc/sysctl.conf ~/etc/sysctl.conf
-sudo chmod 666 ~/etc/sysctl.conf
-sudo ln -s ~/etc/sysctl.conf /etc/sysctl.conf
-```
+`~/manage_etc_files.sh`
 
 - mysql は設定ファイルの場所がまちまちなので気をつける
 以下のファイルの場合もあり
@@ -133,51 +115,7 @@ sudo systemctl restart nginx
 - [ ] デプロイスクリプトの準備
 go のビルド部分は当日に臨機応変に変更する (Makefileがあれば cd && makeでOK)
 
-```
-vim ~/deploy.sh
-:set paste
-```
-
-```bash
-#!/bin/bash
-
-set -eux
-
-date -R
-echo "Started deploying."
-
-# rotate logs
-function rotate_log () {
-  if sudo [ -e $1 ]; then
-    sudo mv $1 ${1%.*}_$(date +"%Y%m%d%H%M%S").${1##*.}
-  fi
-}
-rotate_log /var/log/nginx/access.log
-rotate_log /var/log/mysql/slow.log
-rotate_log ~/pprof/pprof.png
-
-
-# build go app
-cd Makefileのパス
-make
-
-# update mysqld.cnf
-if [ -e ~/etc/mysqld.cnf ]; then
-  sudo cp ~/etc/mysqld.cnf /etc/mysql/mysql.conf.d/mysqld.cnf
-fi
-
-# restart services
-sudo systemctl restart mysql
-sudo systemctl restart アプリのサービス
-sudo systemctl restart nginx
-
-date -R
-echo "Finished deploying."
-```
-
-```
-chmod +x deploy.sh
-```
+`~/deploy.sh`
 
 - [ ] `deploy` を実行してbench実行する
 
