@@ -380,7 +380,8 @@ go get -u github.com/google/pprof
 
 ```
 import (
-        _ "net/http/pprof"
+    _ "net/http/pprof"
+    "log"
 )
 
 func main() {
