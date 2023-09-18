@@ -495,7 +495,7 @@ cat /proc/meminfo
 - [ISUCON 5でalpを使ってNginxのログを解析した話](https://papix.hatenablog.com/entry/2015/09/28/094310)
 
 
-- [ ] エラーログの出力先を指定、ログレベルをwarnにする (main > `error_log` )
+- [ ] エラーログの出力先を指定、ログレベルをwarnにする (main > `error_log /var/log/nginx/error.log warn;` )
 
 - [ ] nginx -> go の接続を unix ドメインソケット化
 
