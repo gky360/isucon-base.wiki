@@ -23,7 +23,7 @@ Host isucon3
 
 - [ ] 必要なツールと設定をインストール 
 ```
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/gky360/isucon-base/master/install_essentials.sh)"
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/gky360/isucon-base/main/install_essentials.sh)"
 ```
 
 - [ ] ここでtmuxを起動しておく (計測ツールインストールに時間がかかるので)
@@ -31,7 +31,7 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/gky360/isucon-base/maste
 - [ ] 計測ツールインストール
 
 ```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/gky360/isucon-base/master/install_tools.sh)"
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/gky360/isucon-base/main/install_tools.sh)"
 ```
 
 - [ ] webサーバが何か確認する
@@ -209,7 +209,7 @@ unzip alp_linux_amd64.zip
 sudo install ./alp /usr/local/bin
 rm alp_linux_amd64.zip alp
 
-curl -L https://raw.githubusercontent.com/gky360/isucon-base/master/alp.yml -o ~/alp.yml
+curl -L https://raw.githubusercontent.com/gky360/isucon-base/main/alp.yml -o ~/alp.yml
 ```
 
 - [ ] そもそもnginxをbenchが通っているかどうか確認する
