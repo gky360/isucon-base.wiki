@@ -555,7 +555,7 @@ server {
 - [ ] (http > `tcp_nopush  on;` )
 - [ ] (http > `tcp_nodelay on;` )
 - [ ] (http > `open_file_cache max=100 inactive=60s;` )
-- [ ] main > `worker_rlimit_nofile 8192;` , events > `worker_connections 2048;`
+- [ ] main > `worker_rlimit_nofile 8192;` , events > `worker_connections 2048;` 参考: https://qiita.com/mikene_koko/items/85fbe6a342f89bf53e89
 
 ```
 # worker_rlimit_nofile * workerプロセス数 (worker_process = auto の場合 cpu コア数) < OS全体で扱えるファイル数
