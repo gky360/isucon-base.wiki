@@ -506,7 +506,7 @@ net.ipv4.tcp_fin_timeout = 10
 sudo /sbin/sysctl -p
 ```
 
-###
+### /etc/security/limits.d
 
 - [ ] /etc/security/limits.d を編集
 
