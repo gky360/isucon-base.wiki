@@ -485,6 +485,37 @@ cat /proc/cpuinfo
 cat /proc/meminfo
 ```
 
+### /etc/sysctl.conf
+
+参考：https://kazeburo.hatenablog.com/entry/2014/10/14/170129 , インフラの基本 p248,  https://qiita.com/sion_cojp/items/c02b5b5586b48eaaa469
+
+- [ ] /etc/sysctl.conf に以下を書き込む
+
+```
+net.ipv4.tcp_max_tw_buckets = 2000000
+net.ipv4.ip_local_port_range = 10000 65000
+net.core.somaxconn = 32768
+net.core.netdev_max_backlog = 8192
+net.ipv4.tcp_tw_reuse = 1
+net.ipv4.tcp_fin_timeout = 10
+```
+
+- [ ] 以下のコマンドで設定反映
+
+```
+sudo /sbin/sysctl -p
+```
+
+###
+
+- [ ] /etc/security/limits.d を編集
+
+```
+sudo bash -c 'cat <<EOF > /etc/security/limits.d/isucon.conf
+* hard nofile 65535
+* soft nofile 65535
+EOF'
+```
 
 ### nginx
 
@@ -524,29 +555,6 @@ server {
 - [ ] (http > `tcp_nopush  on;` )
 - [ ] (http > `tcp_nodelay on;` )
 - [ ] (http > `open_file_cache max=100 inactive=60s;` )
-
-
-
-### /etc/sysctl.conf
-
-参考：https://kazeburo.hatenablog.com/entry/2014/10/14/170129 , インフラの基本 p248,  https://qiita.com/sion_cojp/items/c02b5b5586b48eaaa469
-
-- [ ] /etc/sysctl.conf に以下を書き込む
-
-```
-net.ipv4.tcp_max_tw_buckets = 2000000
-net.ipv4.ip_local_port_range = 10000 65000
-net.core.somaxconn = 32768
-net.core.netdev_max_backlog = 8192
-net.ipv4.tcp_tw_reuse = 1
-net.ipv4.tcp_fin_timeout = 10
-```
-
-- [ ] 以下のコマンドで設定反映
-
-```
-sudo /sbin/sysctl -p
-```
 
 ### /etc/mysql/my.cnf
 
