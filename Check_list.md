@@ -555,6 +555,18 @@ server {
 - [ ] (http > `tcp_nopush  on;` )
 - [ ] (http > `tcp_nodelay on;` )
 - [ ] (http > `open_file_cache max=100 inactive=60s;` )
+- [ ] main > `worker_rlimit_nofile 8192;` , events > `worker_connections 2048;`
+
+```
+# worker_rlimit_nofile * workerプロセス数 (worker_process = auto の場合 cpu コア数) < OS全体で扱えるファイル数
+worker_rlimit_nofile 8192;
+
+events {
+  # worker_connections * (2~4) < worker_rlimit_nofile
+  worker_connections 2048; 
+  ...
+}
+```
 
 ### /etc/mysql/my.cnf
 
