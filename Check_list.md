@@ -72,6 +72,8 @@ ssh -T git@github.com
 
 ```
 tmp/
+log/
+/go/
 /dotfiles/
 
 nodejs/
