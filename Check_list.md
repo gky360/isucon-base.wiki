@@ -401,7 +401,8 @@ func main() {
 #### tl;dr
 
 ```bash
-go tool pprof -png -output pprof.png http://localhost:6060/debug/pprof/profile
+mkdir -p log
+go tool pprof -png -output log/pprof.png http://localhost:6060/debug/pprof/profile
 ```
 
 
