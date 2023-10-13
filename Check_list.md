@@ -57,13 +57,9 @@ chmod 600 ~/.ssh/id_rsa
 ```
 ssh-keygen -t ed25519 -C "gky360@gmail.com"
 ```
-で生成し、[https://github.com/settings/keys](https://github.com/settings/keys) から登録
+で生成。
 
-- ssh できることを確認
-```
-ssh -T git@github.com
-```
-
+- レポジトリを作成して write 可能な deploy key として登録
 
 - [ ] git init する
     - **public など、 go より上のフォルダもレポジトリに含めるようにする**
