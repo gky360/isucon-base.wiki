@@ -83,6 +83,7 @@ rust/
 !.bashrc
 !.alias.bash
 /pprof
+*.log
 ```
 
 
