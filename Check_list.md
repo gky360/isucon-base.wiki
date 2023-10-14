@@ -354,7 +354,7 @@ sudo service netdata restart
 http://<IPアドレス>:19999 で netdata が起動しているか確認
 
 - [ ] go のメトリクスを追加する
-https://learn.netdata.cloud/docs/agent/collectors/python.d.plugin/go_expvar
+https://learn.netdata.cloud/docs/data-collection/apm/go-applications-expvar
 ```
 package main
 import  (
