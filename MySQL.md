@@ -157,3 +157,7 @@ query_cache_limit=8M
 `show global status like "%QCache%";` の値を見て、 `Qcache_lowmem_prunes`  (メモリーが少ないためクエリーキャッシュから削除されたクエリーの数) が小さかったり、Qcache_free_memory (クエリーキャッシュの使用できるメモリーの残り) が大きければ、メモリの大きさは十分。
 
 https://qiita.com/ryurock/items/9f561e486bfba4221747
+
+## ADMIN PREPARE
+
+`ADMIN PREPARE` が消費する時間が多いときは、DBへの接続時に自動prepareをしないように mysql の接続先 URL に `?interpolateParams=true` を含める。
